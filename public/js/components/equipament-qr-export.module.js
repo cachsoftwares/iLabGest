@@ -1,17 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
   const checkboxes = Array.from(document.querySelectorAll('.equipment-qr-selection'))
+  const checkboxLabels = Array.from(document.querySelectorAll('.equipment-qr-selection-label'))
+  const startButton = document.querySelector('#equipment-qr-export-start')
+  const exportControls = document.querySelector('#equipment-qr-export-controls')
   const selectAllButton = document.querySelector('#equipment-qr-select-all')
   const deselectAllButton = document.querySelector('#equipment-qr-deselect-all')
   const exportButton = document.querySelector('#equipment-qr-export-pdf')
+  const cancelButton = document.querySelector('#equipment-qr-export-cancel')
   const selectionCount = document.querySelector('#equipment-qr-selection-count')
   const status = document.querySelector('#equipment-qr-export-status')
   const printSheet = document.querySelector('#equipment-qr-print-sheet')
-  if (!selectAllButton || !deselectAllButton || !exportButton || !selectionCount || !status || !printSheet) {
+  if (!startButton || !exportControls || !selectAllButton || !deselectAllButton || !exportButton ||
+    !cancelButton || !selectionCount || !status || !printSheet) {
     console.error('Equipment QR export controls are missing from the page.')
     return
   }
 
   let exporting = false
+  let exportMode = false
 
   const showStatus = (message, kind = 'info') => {
     status.textContent = message
@@ -21,7 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateSelection = () => {
     const selectedCount = checkboxes.filter(checkbox => checkbox.checked).length
     selectionCount.textContent = `${selectedCount} selecionado${selectedCount === 1 ? '' : 's'}`
-    exportButton.disabled = selectedCount === 0 || exporting
+    exportButton.disabled = selectedCount === 0 || exporting || !exportMode
+    startButton.classList.toggle('is-hidden', exportMode)
+    exportControls.classList.toggle('is-hidden', !exportMode)
+    checkboxLabels.forEach(label => label.classList.toggle('is-hidden', !exportMode))
   }
 
   const setExporting = value => {
@@ -33,6 +42,24 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     updateSelection()
   }
+
+  const finishExportMode = () => {
+    if (exporting) return
+    exportMode = false
+    checkboxes.forEach(checkbox => {
+      checkbox.checked = false
+    })
+    printSheet.textContent = ''
+    showStatus('', 'info')
+    updateSelection()
+  }
+
+  startButton.addEventListener('click', () => {
+    exportMode = true
+    updateSelection()
+  })
+
+  cancelButton.addEventListener('click', finishExportMode)
 
   selectAllButton.addEventListener('click', () => {
     checkboxes.forEach(checkbox => {
@@ -116,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('afterprint', () => {
       document.title = previousTitle
       setExporting(false)
-      showStatus('', 'info')
+      finishExportMode()
     }, { once: true })
 
     showStatus('Na janela de impressão, escolha guardar como PDF.', 'success')

@@ -36,13 +36,37 @@ export const readEquipamentQr = async (req, res) => {
     res.render('employee/equipament-qr', { equipament })
 }
 
+export const readEquipamentDetailsByQr = async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404)
+
+    const equipament = await Equipament
+        .findById(req.params.id)
+        .populate('laboratory', 'title area')
+        .lean()
+
+    if (!equipament) return res.sendStatus(404)
+
+    res.render('employee/equipament-details', {
+        equipament: {
+            ...equipament,
+            purchaseDateLabel: equipament.dates?.purchaseDate
+                ? new Intl.DateTimeFormat('pt-PT', { dateStyle: 'short' }).format(equipament.dates.purchaseDate)
+                : 'Não informada',
+            priceLabel: new Intl.NumberFormat('pt-PT').format(equipament.price || 0),
+            manufacturingYearLabel: equipament.dates?.manufaturingDate || 'Não informado',
+            usefulLifeLabel: equipament.useFulLife ? `${equipament.useFulLife} ano(s)` : 'Não informada'
+        }
+    })
+}
+
 export const readEquipamentQrSvg = async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.sendStatus(404)
 
     const equipament = await Equipament.findById(req.params.id).select('_id').lean()
     if (!equipament) return res.sendStatus(404)
 
-    const svg = await QRCode.toString(equipmentQrPayload(equipament._id), {
+    const origin = process.env.APP_URL || `${req.protocol}://${req.get('host')}`
+    const svg = await QRCode.toString(equipmentQrPayload(equipament._id, origin), {
         type: 'svg',
         errorCorrectionLevel: 'M',
         margin: 2,
@@ -58,7 +82,8 @@ export const downloadEquipamentQrPng = async (req, res) => {
     const equipament = await Equipament.findById(req.params.id).select('_id').lean()
     if (!equipament) return res.sendStatus(404)
 
-    const png = await QRCode.toBuffer(equipmentQrPayload(equipament._id), {
+    const origin = process.env.APP_URL || `${req.protocol}://${req.get('host')}`
+    const png = await QRCode.toBuffer(equipmentQrPayload(equipament._id, origin), {
         type: 'png',
         errorCorrectionLevel: 'M',
         margin: 2,

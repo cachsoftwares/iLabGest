@@ -49,7 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
         { fps: 10, qrbox: { width: 250, height: 250 } },
         async decodedText => {
           const payload = decodedText.trim()
-          if (!/^ILABGEST:EQUIPMENT:[a-f\d]{24}$/i.test(payload)) {
+          const legacyPayload = /^ILABGEST:EQUIPMENT:[a-f\d]{24}$/i.test(payload)
+          let equipmentDetailsUrl = false
+          try {
+            const url = new URL(payload)
+            equipmentDetailsUrl = ['http:', 'https:'].includes(url.protocol) &&
+              /^\/employee\/equipament\/qr\/[a-f\d]{24}\/details$/i.test(url.pathname)
+          } catch {}
+          if (!legacyPayload && !equipmentDetailsUrl) {
             showMessage('Este QR Code não identifica um equipamento do iLabGest.', 'warning')
             return
           }

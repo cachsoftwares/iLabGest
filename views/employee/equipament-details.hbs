@@ -1,0 +1,88 @@
+<section class="section">
+    <div class="container">
+        <div class="is-flex is-align-items-center is-justify-content-space-between mb-5">
+            <div>
+                <p class="heading">iLabGest · Equipamento</p>
+                <h1 class="title is-3">{{equipament.title}}</h1>
+                <p class="subtitle is-6">Informações consultadas através do QR Code</p>
+            </div>
+            <a href="/employee/equipament/read" class="button is-light no-print">
+                <span class="icon"><i class="bx bx-left-arrow-alt"></i></span>
+                <span>Voltar</span>
+            </a>
+        </div>
+
+        <div class="columns is-multiline">
+            {{#if equipament.photo}}
+            <div class="column is-12-mobile is-4-tablet">
+                <figure class="image">
+                    <img src="/files/img/equipaments/{{equipament.photo}}" alt="{{equipament.title}}">
+                </figure>
+            </div>
+            {{/if}}
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Estado</p>
+                    <p class="title is-4">{{equipament.status}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Categoria</p>
+                    <p class="title is-4">{{equipament.category}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Laboratório / Sala</p>
+                    <p class="title is-5">{{equipament.laboratory.title}}</p>
+                    <p>{{equipament.laboratory.area}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Marca</p>
+                    <p class="title is-5">{{equipament.brand}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Fornecedor</p>
+                    <p>{{equipament.supplier}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Data de aquisição</p>
+                    <p>{{equipament.purchaseDateLabel}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Ano de fabrico</p>
+                    <p>{{equipament.manufacturingYearLabel}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Vida útil</p>
+                    <p>{{equipament.usefulLifeLabel}}</p>
+                </article>
+            </div>
+            <div class="column is-12-mobile is-6-tablet">
+                <article class="box">
+                    <p class="heading">Preço</p>
+                    <p>{{equipament.priceLabel}} AOA</p>
+                </article>
+            </div>
+            {{#if equipament.note}}
+            <div class="column is-12">
+                <article class="box">
+                    <p class="heading">Observações</p>
+                    <p>{{equipament.note}}</p>
+                </article>
+            </div>
+            {{/if}}
+        </div>
+    </div>
+</section>
