@@ -7,9 +7,11 @@ Cada inventário é uma sessão que pode incluir um ou vários laboratórios. Du
 
 Ao concluir a sessão manualmente, os equipamentos sem check-in permanecem como **não conferidos**; não são automaticamente marcados como desaparecidos. O relatório pode ser exportado pela opção **Exportar PDF** (na janela de impressão do navegador, escolha guardar como PDF). O nome sugerido inclui a data de início da sessão no formato `Inventario-DD-MM-AAAA`.
 
-Cada cartão de equipamento tem o botão **Exibir QR Code**, que abre o código num modal com a opção **Exportar PNG**. A opção **QR** abre também uma etiqueta imprimível. Para fazer check-in por QR Code, num inventário em curso escolha **Ler QR Code**, permita o acesso à câmara, selecione o estado de conservação observado e aponte a câmara para a etiqueta. O check-in é registado automaticamente após a leitura. A câmara só funciona em contexto seguro: HTTPS em produção ou `localhost` durante o desenvolvimento.
+Cada cartão de equipamento tem o botão **Exibir QR Code**, que abre o código num modal com a opção **Exportar PNG**. A opção **QR** abre também uma etiqueta imprimível. Os códigos abrem a ficha do equipamento, que requer autenticação; a opção **Ler QR Code** na gestão de equipamentos também permite consultar essa ficha com a câmara. Para fazer check-in por QR Code, num inventário em curso escolha **Ler QR Code**, permita o acesso à câmara, selecione o estado de conservação observado e aponte a câmara para a etiqueta. O check-in é registado automaticamente após a leitura. A câmara só funciona em contexto seguro: HTTPS em produção ou `localhost` durante o desenvolvimento.
 
-Na gestão de equipamentos, marque os itens desejados ou use **Selecionar todos** e **Desselecionar todos**. **Exportar selecionados em PDF** abre a impressão do navegador; escolha guardar como PDF. Cada código QR ocupa 1 × 1 polegada e é acompanhado pelo nome e categoria do equipamento. O nome sugerido inclui a data no formato `Codigos-QR-DD-MM-AAAA`.
+Na gestão de equipamentos, escolha **Exportar QRCodes** para iniciar a seleção. Marque os itens desejados ou use **Selecionar todos** e **Limpar seleção**; **Baixar PDF** abre a impressão do navegador, onde pode escolher guardar como PDF. Cada código QR ocupa 1 × 1 polegada e é acompanhado pelo nome e categoria do equipamento.
+
+O menu **Relatórios** disponibiliza relatórios de equipamentos com avaria (Defeituoso/Inoperante), por laboratório/sala e por categoria. Cada relatório pode ser exportado para PDF através da impressão do navegador.
 
 
 ## Usar a Versão Hospedada (online)
@@ -98,6 +100,7 @@ _Ainda não disponível_
         ADMIN_PWD = '<senha-admin>'
         SEED_EMPLOYEE_PWD = '<senha-funcionario>'
         SESSION_SECRET = '<session-secret>'
+        APP_URL = 'https://endereco-da-aplicacao'
     - Poderá obter o contúdo da variável `MONGO_URI_CLOUD` criando um banco de dados em nuvem em `https://atlas.mongodb.com`.
     - Poderá usar uma senha ao seu critério para a variável `ADMIN_PWD`.
         - Ex.: 'senha@admin2026'.
@@ -109,6 +112,7 @@ _Ainda não disponível_
             ADMIN_PWD = 'senha@admin2026'
             SEED_EMPLOYEE_PWD = 'senha-funcionario'
             SESSION_SECRET = '20262027202820292030'
+            APP_URL = 'http://localhost:3025'
         - A ausência da variável `MONGO_URI_CLOUD` não compromete a execução do Projeto na sua máquina.
 
 

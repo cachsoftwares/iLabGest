@@ -1,0 +1,125 @@
+<style>
+    @media print {
+        @page {
+            size: A4 landscape;
+            margin: 12mm;
+        }
+
+        body {
+            display: block !important;
+            height: auto !important;
+        }
+
+        body > header,
+        #footer-page,
+        .no-print {
+            display: none !important;
+        }
+
+        main.mt-7 {
+            margin-top: 0 !important;
+        }
+
+        .section {
+            padding: 0 !important;
+        }
+
+        .box,
+        tr {
+            break-inside: avoid;
+            box-shadow: none !important;
+        }
+    }
+</style>
+
+<section class="section">
+    <div class="container">
+        <header class="mb-5">
+            <h1 class="title is-3 has-text-link">Relatórios de equipamentos</h1>
+            <div class="buttons no-print">
+                <a href="/employee/reports/read?type=faulty"
+                    class="button {{#if (eq report.type 'faulty')}}is-link{{else}}is-light{{/if}}">
+                    Equipamentos com avaria
+                </a>
+                <a href="/employee/reports/read?type=laboratory"
+                    class="button {{#if (eq report.type 'laboratory')}}is-link{{else}}is-light{{/if}}">
+                    Por laboratório
+                </a>
+                <a href="/employee/reports/read?type=category"
+                    class="button {{#if (eq report.type 'category')}}is-link{{else}}is-light{{/if}}">
+                    Por categoria
+                </a>
+                <button type="button" class="button is-primary" id="report-export-pdf">
+                    <span class="icon"><i class="bx bxs-file-pdf"></i></span>
+                    <span>Exportar PDF</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="box">
+            <div class="is-flex is-align-items-center is-justify-content-space-between">
+                <div>
+                    <p class="heading">Relatório</p>
+                    <h2 class="title is-4">{{report.title}}</h2>
+                    <p>{{report.description}}</p>
+                </div>
+                <span class="tag is-info is-light">{{report.count}} equipamento(s)</span>
+            </div>
+        </div>
+
+        {{#each groups}}
+        <section class="mb-5">
+            <h3 class="title is-5">{{title}} <span class="tag is-light">{{items.length}}</span></h3>
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped is-hoverable">
+                    <thead>
+                        <tr>
+                            <th>Equipamento</th>
+                            <th>Categoria</th>
+                            <th>Estado</th>
+                            <th>Laboratório / Sala</th>
+                            <th>Marca</th>
+                            <th>Fornecedor</th>
+                            <th>Aquisição</th>
+                            <th>Preço (AOA)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each items}}
+                        <tr>
+                            <td>{{title}}</td>
+                            <td>{{category}}</td>
+                            <td>{{status}}</td>
+                            <td>{{laboratoryLabel}}</td>
+                            <td>{{brand}}</td>
+                            <td>{{supplier}}</td>
+                            <td>{{purchaseDateLabel}}</td>
+                            <td>{{priceLabel}}</td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="8" class="has-text-centered has-text-grey">
+                                Não há equipamentos neste relatório.
+                            </td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {{else}}
+        <div class="notification is-info is-light">Não há equipamentos para apresentar.</div>
+        {{/each}}
+    </div>
+</section>
+
+<script>
+    document.querySelector('#report-export-pdf').addEventListener('click', () => {
+        const previousTitle = document.title
+        document.title = {{{json report.pdfFileName}}}
+        window.addEventListener('afterprint', () => {
+            document.title = previousTitle
+        }, { once: true })
+        window.print()
+    })
+</script>

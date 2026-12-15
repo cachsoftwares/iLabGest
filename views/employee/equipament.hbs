@@ -71,30 +71,40 @@
 
                 <h4 class="has-text-link title is-size-4-mobile">Gestão de Equipamentos</h4>
 
-                <button class="button is-small is-primary js-modal-trigger" data-target="equipament-create--modal">
-                    <span class="is-hidden-desktop">
-                        <i class="bx bx-plus bx-sm"></i>
-                    </span>
-                    <span class="is-hidden-touch">
-                        Novo Equipamento
-                    </span>
-                </button>
+                <div class="buttons">
+                    <button type="button" class="button is-small is-link is-light js-modal-trigger"
+                        data-target="equipment-qr-scanner-modal">
+                        <span class="icon"><i class="bx bx-qr-scan"></i></span>
+                        <span>Ler QR Code</span>
+                    </button>
+                    <button class="button is-small is-primary js-modal-trigger" data-target="equipament-create--modal">
+                        <span class="is-hidden-desktop"><i class="bx bx-plus bx-sm"></i></span>
+                        <span class="is-hidden-touch">Novo Equipamento</span>
+                    </button>
+                </div>
 
             </div>
             <div class="buttons mt-4 no-print">
-                <button type="button" class="button is-light" id="equipment-qr-select-all">
-                    <span class="icon"><i class="bx bx-check-square"></i></span>
-                    <span>Selecionar todos</span>
+                <button type="button" class="button is-light" id="equipment-qr-export-start">
+                    <span class="icon"><i class="bx bx-download"></i></span>
+                    <span>Exportar QRCodes</span>
                 </button>
-                <button type="button" class="button is-light" id="equipment-qr-deselect-all">
-                    <span class="icon"><i class="bx bx-square"></i></span>
-                    <span>Desselecionar todos</span>
-                </button>
-                <button type="button" class="button is-link" id="equipment-qr-export-pdf" disabled>
-                    <span class="icon"><i class="bx bxs-file-pdf"></i></span>
-                    <span>Exportar selecionados em PDF</span>
-                </button>
-                <span class="tag is-info is-light" id="equipment-qr-selection-count">0 selecionados</span>
+                <div class="buttons is-hidden" id="equipment-qr-export-controls">
+                    <button type="button" class="button is-light" id="equipment-qr-select-all">
+                        <span class="icon"><i class="bx bx-check-square"></i></span>
+                        <span>Selecionar todos</span>
+                    </button>
+                    <button type="button" class="button is-light" id="equipment-qr-deselect-all">
+                        <span class="icon"><i class="bx bx-square"></i></span>
+                        <span>Limpar seleção</span>
+                    </button>
+                    <button type="button" class="button is-link" id="equipment-qr-export-pdf" disabled>
+                        <span class="icon"><i class="bx bxs-file-pdf"></i></span>
+                        <span>Baixar PDF</span>
+                    </button>
+                    <button type="button" class="button is-light" id="equipment-qr-export-cancel">Cancelar</button>
+                    <span class="tag is-info is-light" id="equipment-qr-selection-count">0 selecionados</span>
+                </div>
             </div>
             <p class="notification is-info is-light no-print is-hidden" id="equipment-qr-export-status"
                 role="status" aria-live="polite"></p>
@@ -117,9 +127,9 @@
                             <div class="content">
                                 <div class="is-size-5 has-text-weight-bold">{{title}}</div>
                             </div>
-                            <label class="checkbox no-print mb-3">
+                            <label class="checkbox no-print mb-3 is-hidden equipment-qr-selection-label">
                                 <input type="checkbox" class="equipment-qr-selection" value="{{_id}}">
-                                Selecionar para PDF
+                                Selecionar
                             </label>
 
                             <div class="media">
@@ -200,6 +210,28 @@
     </div>
 
 </section>
+
+<div class="modal" id="equipment-qr-scanner-modal" role="dialog" aria-modal="true"
+    aria-labelledby="equipment-qr-scanner-title">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title" id="equipment-qr-scanner-title">Consultar equipamento por QR Code</p>
+            <button type="button" class="delete" aria-label="Fechar"></button>
+        </header>
+        <section class="modal-card-body">
+            <p class="mb-4">Aponte a câmara para o QR Code. É necessário iniciar sessão para consultar os dados.</p>
+            <div id="equipment-qr-scanner-message" class="notification is-info is-light" role="status" aria-live="polite">
+                A iniciar a câmara...
+            </div>
+            <div id="equipment-qr-scanner-reader" class="is-flex is-justify-content-center"></div>
+            <p class="help mt-3">A câmara requer HTTPS ou acesso por localhost.</p>
+        </section>
+        <footer class="modal-card-foot">
+            <button type="button" class="button is-light">Fechar</button>
+        </footer>
+    </div>
+</div>
 
 <section id="equipment-qr-print-sheet" class="equipment-qr-print-sheet" aria-hidden="true"></section>
 
@@ -606,4 +638,6 @@
 </script>
 
 <script src="/js/components/modal.module.js"></script>
+<script defer src="/vendor/html5-qrcode/html5-qrcode.min.js"></script>
+<script defer src="/js/components/equipment-qr-scan.module.js"></script>
 <script src="/js/components/equipament-qr-export.module.js"></script>

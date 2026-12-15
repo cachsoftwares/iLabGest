@@ -92,12 +92,14 @@ import adminEmployeeRoutes from './routes/admin/employee.route.js'
 import employeeLaboratoryRoutes from './routes/employee/laboratory.route.js'
 import employeeEquipamentRoutes from './routes/employee/equipament.route.js'
 import employeeInventoryRoutes from './routes/employee/inventory.route.js'
+import employeeReportsRoutes from './routes/employee/reports.route.js'
 
 app.use('/user', userRoutes)
 app.use('/admin/employees', adminEmployeeRoutes)
 app.use('/employee/laboratory', employeeLaboratoryRoutes)
 app.use('/employee/equipament', employeeEquipamentRoutes)
 app.use('/employee/inventory', employeeInventoryRoutes)
+app.use('/employee/reports', employeeReportsRoutes)
 
 /* app listen */
 const PORT = 3025 || process.env.PORT
